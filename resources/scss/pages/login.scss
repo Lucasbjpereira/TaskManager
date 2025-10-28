@@ -1,0 +1,222 @@
+/* Login page specific styles */
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+.auth-container {
+  @include flex-column-center;
+  min-height: 100vh;
+  font-family: $font-family-primary;
+  background-color: $background-light;
+
+  // Dark mode
+  &.dark, .dark & {
+    background-color: $background-dark;
+  }
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 384px; // max-w-md = 384px
+  padding: $spacing-2xl;
+  background-color: $white;
+  border-radius: $border-radius-xl; // rounded-xl
+  box-shadow: $shadow-lg; // shadow-lg
+  position: relative;
+
+  // Dark mode
+  .dark & {
+    background-color: $background-dark;
+  }
+}
+
+.auth-header {
+  text-align: center;
+  margin-bottom: $spacing-2xl; // space-y-8 equivalent for the container
+
+  .auth-logo {
+    @include flex-center;
+    margin-bottom: $spacing-lg; // mb-4
+    
+    .auth-logo-icon {
+      width: 2rem; // w-8
+      height: 2rem; // h-8
+      color: $primary-color; // text-primary
+    }
+  }
+
+  .auth-title {
+    @include heading($font-size-3xl, $font-weight-bold);
+    margin-bottom: $spacing-md; // mt-2
+    color: $gray-900;
+
+    // Dark mode
+    .dark & {
+      color: $white;
+    }
+  }
+
+  .auth-subtitle {
+    font-size: $font-size-sm;
+    color: $gray-600;
+
+    // Dark mode
+    .dark & {
+      color: $gray-400;
+    }
+  }
+}
+
+.auth-form {
+  margin-top: $spacing-2xl; // mt-8
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-xl; // space-y-6
+
+  .auth-input-group {
+    position: relative;
+    border-radius: $border-radius-md;
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+
+    .auth-input-wrapper {
+      position: relative;
+      margin-bottom: -1px; // -space-y-px equivalent
+
+      &:first-child {
+        .auth-input {
+          border-top-left-radius: $border-radius-lg; // rounded-t-lg
+          border-top-right-radius: $border-radius-lg;
+        }
+      }
+
+      &:last-child {
+        .auth-input {
+          border-bottom-left-radius: $border-radius-lg; // rounded-b-lg
+          border-bottom-right-radius: $border-radius-lg;
+        }
+      }
+    }
+  }
+
+  .auth-input {
+    @include input-base;
+    position: relative;
+    display: block;
+    width: 100%;
+    padding: $spacing-md; // py-4 px-3
+    border-color: $gray-300; // border-gray-300
+    background-color: $gray-50; // bg-gray-50
+    color: $gray-900; // text-gray-900
+    font-size: $font-size-sm; // sm:text-sm
+    appearance: none; // appearance-none
+
+    // Dark mode
+    .dark & {
+      border-color: $gray-700; // dark:border-gray-700
+      background-color: $gray-800; // dark:bg-gray-800
+      color: $white; // dark:text-white
+    }
+
+    // Focus state
+    &:focus {
+      z-index: 10; // focus:z-10
+      border-color: $primary-color; // focus:border-primary
+      outline: none;
+      box-shadow: 0 0 0 3px rgba($primary-color, 0.1); // focus:ring-primary
+    }
+
+    &::placeholder {
+      color: #6b7280;
+    }
+
+    .dark &::placeholder {
+      color: #9ca3af;
+    }
+
+    &.auth-input-top {
+      border-bottom-left-radius: 0;
+      border-bottom-right-radius: 0;
+    }
+
+    &.auth-input-bottom {
+      border-top-left-radius: 0;
+      border-top-right-radius: 0;
+    }
+  }
+
+  .auth-forgot-password {
+    @include flex-between;
+    width: 100%;
+
+    .auth-link {
+      font-weight: $font-weight-medium; // font-medium
+      color: $primary-color; // text-primary
+      
+      &:hover {
+        color: rgba($primary-color, 0.8); // hover:text-primary/80
+      }
+    }
+  }
+
+  .auth-button-group {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-lg; // space-y-4
+  }
+}
+
+.auth-button {
+  @include button-base;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  padding: $spacing-md; // py-3 px-4
+  font-size: $font-size-sm; // text-sm
+  font-weight: $font-weight-medium; // font-medium
+  border-radius: $border-radius-lg; // rounded-lg
+  transition: all 150ms ease-in-out;
+
+  &.auth-button-primary {
+    background-color: $primary-color; // bg-primary
+    color: $white; // text-white
+    border: none; // border-transparent
+
+    &:hover {
+      background-color: rgba($primary-color, 0.9); // hover:bg-primary/90
+    }
+
+    &:focus {
+      outline: none;
+      box-shadow: 0 0 0 3px rgba($primary-color, 0.1); // focus:ring-2 focus:ring-offset-2 focus:ring-primary
+    }
+  }
+
+  &.auth-button-secondary {
+    border: 1px solid $gray-300; // border-gray-300
+    color: $gray-800; // text-gray-800
+    background-color: transparent; // bg-transparent
+
+    // Dark mode
+    .dark & {
+      border-color: $gray-700; // dark:border-gray-700
+      color: $gray-200; // dark:text-gray-200
+    }
+
+    &:hover {
+      background-color: rgba($primary-color, 0.1); // hover:bg-primary/10
+
+      .dark & {
+        background-color: rgba($primary-color, 0.2); // dark:hover:bg-primary/20
+      }
+    }
+
+    &:focus {
+      outline: none;
+      box-shadow: 0 0 0 3px rgba($primary-color, 0.1); // focus:ring-2 focus:ring-offset-2 focus:ring-primary
+    }
+  }
+}
+
+// Dark mode styling for the container when class is applied directly to it
+.auth-container.dark {
+  background-color: $background-dark;
+}

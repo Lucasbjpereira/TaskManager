@@ -1,0 +1,211 @@
+// ==========================================================================
+// Forms
+// ==========================================================================
+
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+// Form groups
+.form-group {
+  margin-bottom: $spacing-lg;
+}
+
+// Labels
+.form-label {
+  display: block;
+  margin-bottom: $spacing-xs;
+  font-weight: $font-weight-medium;
+  color: $gray-700;
+  font-size: $font-size-sm;
+}
+
+// Input fields
+.form-input {
+  @include input-base;
+  
+  &--sm {
+    padding: $spacing-xs $spacing-sm;
+    font-size: $font-size-sm;
+  }
+  
+  &--lg {
+    padding: $spacing-md $spacing-lg;
+    font-size: $font-size-lg;
+  }
+  
+  &--error {
+    border-color: $error-color;
+    
+    &:focus {
+      border-color: $error-color;
+      box-shadow: 0 0 0 3px rgba($error-color, 0.1);
+    }
+  }
+  
+  &--success {
+    border-color: $success-color;
+    
+    &:focus {
+      border-color: $success-color;
+      box-shadow: 0 0 0 3px rgba($success-color, 0.1);
+    }
+  }
+}
+
+// Textarea
+.form-textarea {
+  @include input-base;
+  resize: vertical;
+  min-height: 100px;
+}
+
+// Select
+.form-select {
+  @include input-base;
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='m6 8 4 4 4-4'/%3e%3c/svg%3e");
+  background-position: right $spacing-sm center;
+  background-repeat: no-repeat;
+  background-size: 1.5em 1.5em;
+  padding-right: 2.5rem;
+  appearance: none;
+}
+
+// Checkbox and Radio
+.form-check {
+  display: flex;
+  align-items: center;
+  margin-bottom: $spacing-sm;
+  
+  &__input {
+    margin-right: $spacing-sm;
+    width: 1rem;
+    height: 1rem;
+    accent-color: $primary-color;
+  }
+  
+  &__label {
+    font-size: $font-size-sm;
+    color: $gray-700;
+    cursor: pointer;
+  }
+}
+
+// Input group (with icons or buttons)
+.input-group {
+  position: relative;
+  display: flex;
+  
+  &__prepend,
+  &__append {
+    display: flex;
+    align-items: center;
+    padding: 0 $spacing-sm;
+    background-color: $gray-50;
+    border: 1px solid $gray-300;
+    color: $gray-500;
+    font-size: $font-size-sm;
+  }
+  
+  &__prepend {
+    border-right: 0;
+    border-top-left-radius: $border-radius-md;
+    border-bottom-left-radius: $border-radius-md;
+  }
+  
+  &__append {
+    border-left: 0;
+    border-top-right-radius: $border-radius-md;
+    border-bottom-right-radius: $border-radius-md;
+  }
+  
+  .form-input {
+    flex: 1;
+    
+    &:not(:first-child) {
+      border-top-left-radius: 0;
+      border-bottom-left-radius: 0;
+    }
+    
+    &:not(:last-child) {
+      border-top-right-radius: 0;
+      border-bottom-right-radius: 0;
+    }
+  }
+}
+
+// Search input
+.form-search {
+  position: relative;
+  
+  &__input {
+    @include input-base;
+    padding-left: 2.5rem;
+  }
+  
+  &__icon {
+    position: absolute;
+    left: $spacing-sm;
+    top: 50%;
+    transform: translateY(-50%);
+    color: $gray-400;
+    pointer-events: none;
+  }
+}
+
+// Form validation messages
+.form-error {
+  display: block;
+  margin-top: $spacing-xs;
+  font-size: $font-size-sm;
+  color: $error-color;
+}
+
+.form-success {
+  display: block;
+  margin-top: $spacing-xs;
+  font-size: $font-size-sm;
+  color: $success-color;
+}
+
+.form-help {
+  display: block;
+  margin-top: $spacing-xs;
+  font-size: $font-size-sm;
+  color: $gray-500;
+}
+
+// Form layouts
+.form-inline {
+  display: flex;
+  align-items: center;
+  gap: $spacing-md;
+  
+  .form-group {
+    margin-bottom: 0;
+  }
+}
+
+.form-grid {
+  display: grid;
+  gap: $spacing-lg;
+  
+  &--2 {
+    grid-template-columns: repeat(2, 1fr);
+    
+    @include mobile-only {
+      grid-template-columns: 1fr;
+    }
+  }
+  
+  &--3 {
+    grid-template-columns: repeat(3, 1fr);
+    
+    @include tablet-up {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    
+    @include mobile-only {
+      grid-template-columns: 1fr;
+    }
+  }
+}

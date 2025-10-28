@@ -1,0 +1,195 @@
+// ==========================================================================
+// Cards
+// ==========================================================================
+
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+.card {
+  @include card;
+  overflow: hidden;
+  
+  &--hover {
+    @include card-hover;
+  }
+  
+  &--bordered {
+    border: 2px solid $gray-200;
+  }
+  
+  &--shadow-md {
+    box-shadow: $shadow-md;
+  }
+  
+  &--shadow-lg {
+    box-shadow: $shadow-lg;
+  }
+  
+  &--shadow-xl {
+    box-shadow: $shadow-xl;
+  }
+}
+
+// Card header
+.card__header {
+  padding: $spacing-lg;
+  border-bottom: 1px solid $gray-200;
+  background-color: $gray-50;
+  
+  &--no-border {
+    border-bottom: none;
+  }
+}
+
+// Card body
+.card__body {
+  padding: $spacing-lg;
+  
+  &--sm {
+    padding: $spacing-md;
+  }
+  
+  &--lg {
+    padding: $spacing-xl;
+  }
+  
+  &--no-padding {
+    padding: 0;
+  }
+}
+
+// Card footer
+.card__footer {
+  padding: $spacing-lg;
+  border-top: 1px solid $gray-200;
+  background-color: $gray-50;
+  
+  &--no-border {
+    border-top: none;
+    background-color: transparent;
+  }
+}
+
+// Card title
+.card__title {
+  margin: 0 0 $spacing-sm 0;
+  font-size: $font-size-xl;
+  font-weight: $font-weight-semibold;
+  color: $gray-900;
+}
+
+// Card subtitle
+.card__subtitle {
+  margin: 0 0 $spacing-md 0;
+  font-size: $font-size-sm;
+  color: $gray-500;
+}
+
+// Card text
+.card__text {
+  margin-bottom: $spacing-md;
+  color: $gray-700;
+  
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+// Card image
+.card__image {
+  width: 100%;
+  height: auto;
+  display: block;
+  
+  &--cover {
+    object-fit: cover;
+  }
+  
+  &--top {
+    border-top-left-radius: $border-radius-lg;
+    border-top-right-radius: $border-radius-lg;
+  }
+  
+  &--bottom {
+    border-bottom-left-radius: $border-radius-lg;
+    border-bottom-right-radius: $border-radius-lg;
+  }
+}
+
+// Card actions
+.card__actions {
+  display: flex;
+  gap: $spacing-sm;
+  align-items: center;
+  
+  &--center {
+    justify-content: center;
+  }
+  
+  &--end {
+    justify-content: flex-end;
+  }
+  
+  &--between {
+    justify-content: space-between;
+  }
+}
+
+// Card variants
+.card--primary {
+  border-color: $primary-color;
+  
+  .card__header {
+    background-color: rgba($primary-color, 0.1);
+    border-bottom-color: rgba($primary-color, 0.2);
+  }
+}
+
+.card--success {
+  border-color: $success-color;
+  
+  .card__header {
+    background-color: rgba($success-color, 0.1);
+    border-bottom-color: rgba($success-color, 0.2);
+  }
+}
+
+.card--warning {
+  border-color: $warning-color;
+  
+  .card__header {
+    background-color: rgba($warning-color, 0.1);
+    border-bottom-color: rgba($warning-color, 0.2);
+  }
+}
+
+.card--error {
+  border-color: $error-color;
+  
+  .card__header {
+    background-color: rgba($error-color, 0.1);
+    border-bottom-color: rgba($error-color, 0.2);
+  }
+}
+
+// Card grid
+.card-grid {
+  display: grid;
+  gap: $spacing-lg;
+  
+  &--1 {
+    grid-template-columns: 1fr;
+  }
+  
+  &--2 {
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  }
+  
+  &--3 {
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  }
+  
+  &--4 {
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  }
+}

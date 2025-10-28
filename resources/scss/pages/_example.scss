@@ -1,0 +1,88 @@
+// ==========================================================================
+// Example Page Styles
+// ==========================================================================
+
+@use 'sass:color';
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+// Exemplo de como criar estilos específicos para páginas
+// Descomente e adapte conforme necessário
+
+/*
+.page-home {
+  .hero {
+    background: linear-gradient(135deg, $primary-color, color.adjust($primary-color, $lightness: -20%));
+    color: $white;
+    padding: $spacing-3xl 0;
+    text-align: center;
+    
+    &__title {
+      @include heading(3rem, $font-weight-bold);
+      margin-bottom: $spacing-lg;
+    }
+    
+    &__subtitle {
+      font-size: $font-size-xl;
+      opacity: 0.9;
+      margin-bottom: $spacing-xl;
+    }
+  }
+  
+  .features {
+    padding: $spacing-3xl 0;
+    
+    &__grid {
+      @extend .grid;
+      @extend .grid--3;
+      @extend .grid--gap-xl;
+    }
+    
+    &__item {
+      text-align: center;
+      
+      &-icon {
+        width: 4rem;
+        height: 4rem;
+        margin: 0 auto $spacing-lg;
+        background-color: rgba($primary-color, 0.1);
+        border-radius: 50%;
+        @include flex-center;
+      }
+    }
+  }
+}
+
+.page-about {
+  .team {
+    &__grid {
+      @extend .grid;
+      @extend .grid--4;
+      @extend .grid--gap-lg;
+    }
+    
+    &__member {
+      @extend .card;
+      text-align: center;
+      
+      &-avatar {
+        width: 6rem;
+        height: 6rem;
+        border-radius: 50%;
+        margin: 0 auto $spacing-md;
+        object-fit: cover;
+      }
+      
+      &-name {
+        @include heading($font-size-lg, $font-weight-semibold);
+        margin-bottom: $spacing-xs;
+      }
+      
+      &-role {
+        color: $gray-500;
+        font-size: $font-size-sm;
+      }
+    }
+  }
+}
+*/

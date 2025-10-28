@@ -1,0 +1,98 @@
+// ==========================================================================
+// Container
+// ==========================================================================
+
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+.container {
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 $spacing-md;
+  
+  @include tablet-up {
+    padding: 0 $spacing-lg;
+  }
+  
+  @include desktop-up {
+    max-width: $breakpoint-md;
+  }
+  
+  @include large-desktop-up {
+    max-width: $breakpoint-lg;
+  }
+  
+  @include xl-desktop-up {
+    max-width: $breakpoint-xl;
+  }
+  
+  // Container variants
+  &--sm {
+    @include desktop-up {
+      max-width: $breakpoint-sm;
+    }
+  }
+  
+  &--md {
+    @include desktop-up {
+      max-width: $breakpoint-md;
+    }
+  }
+  
+  &--lg {
+    @include large-desktop-up {
+      max-width: $breakpoint-lg;
+    }
+  }
+  
+  &--xl {
+    @include xl-desktop-up {
+      max-width: $breakpoint-xl;
+    }
+  }
+  
+  &--fluid {
+    max-width: none;
+  }
+  
+  &--no-padding {
+    padding: 0;
+  }
+}
+
+// Section wrapper
+.section {
+  padding: $spacing-xl 0;
+  
+  @include desktop-up {
+    padding: $spacing-3xl 0;
+  }
+  
+  &--sm {
+    padding: $spacing-lg 0;
+    
+    @include desktop-up {
+      padding: $spacing-xl 0;
+    }
+  }
+  
+  &--lg {
+    padding: $spacing-2xl 0;
+    
+    @include desktop-up {
+      padding: 5rem 0;
+    }
+  }
+  
+  &--no-padding {
+    padding: 0;
+  }
+  
+  &--no-padding-top {
+    padding-top: 0;
+  }
+  
+  &--no-padding-bottom {
+    padding-bottom: 0;
+  }
+}
